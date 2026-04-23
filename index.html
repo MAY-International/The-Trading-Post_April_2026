@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Trading Post — April 2026 | MAY INT Trade Intelligence</title>
+<style>
+  /* ============================================================
+     THE TRADING POST — MAY INT Trade Intelligence
+     Issue #4 | April 2026
+     Brand: #1A1C28 (navy) | #A03730 (burgundy) | #F7F7F7 (light)
+  ============================================================ */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Aptos', 'Inter', system-ui, -apple-system, Arial, sans-serif;
+    background: #DCDCDC;
+    color: #1A1C28;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrapper { width: 100%; background: #DCDCDC; padding: 28px 16px 48px; }
+
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────── */
+  .header {
+    background: #1A1C28;
+    padding: 36px 44px 30px;
+  }
+  .header-masthead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .header-title { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -0.8px; line-height: 1; }
+  .header-title span { color: #A03730; }
+  .header-sub { font-size: 10.5px; color: #8B8FA8; letter-spacing: 2.2px; text-transform: uppercase; margin-top: 5px; }
+  .header-badge { background: #A03730; color: #fff; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 2px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; margin-top: 4px; }
+  .header-meta { border-top: 1px solid #2E3148; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .header-issue { font-size: 12px; color: #8B8FA8; }
+  .header-date { font-size: 12px; color: #8B8FA8; text-align: right; }
+
+  /* ── HERO BAND ───────────────────────────────────────────── */
+  .hero-band {
+    background: #A03730;
+    padding: 13px 44px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.92);
+    letter-spacing: 0.4px;
+  }
+
+  /* ── SECTIONS ────────────────────────────────────────────── */
+  .section { padding: 32px 44px; border-bottom: 1px solid #EFEFEF; background: #fff; }
+  .section-alt { padding: 32px 44px; border-bottom: 1px solid #EFEFEF; background: #FAFAFA; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #A03730; margin-bottom: 6px; }
+  .section-title { font-size: 21px; font-weight: 700; color: #1A1C28; margin-bottom: 14px; line-height: 1.25; }
+  .section-rule { width: 32px; height: 3px; background: #A03730; margin-bottom: 20px; }
+
+  p { margin-bottom: 13px; color: #2E3148; font-size: 14.5px; line-height: 1.7; }
+  h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #1A1C28; margin: 20px 0 8px; }
+  strong { color: #1A1C28; font-weight: 600; }
+
+  /* ── TABLES ──────────────────────────────────────────────── */
+  .data-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13px; }
+  .data-table thead { background: #1A1C28; color: #fff; }
+  .data-table thead th { padding: 9px 11px; text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; }
+  .data-table tbody tr:nth-child(even) { background: #F7F7F7; }
+  .data-table td { padding: 8px 11px; border-bottom: 1px solid #EFEFEF; color: #2E3148; font-size: 13px; }
+
+  /* ── SNAPSHOT CARDS ──────────────────────────────────────── */
+  .snap-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .snap-card { background: #F7F7F7; border-left: 3px solid #A03730; padding: 12px 14px; border-radius: 2px; }
+  .snap-label { font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8B8FA8; margin-bottom: 3px; }
+  .snap-value { font-size: 20px; font-weight: 700; color: #1A1C28; line-height: 1.1; }
+  .snap-change { font-size: 11.5px; margin-top: 3px; font-weight: 500; }
+  .up { color: #2E7D32; }
+  .down { color: #A03730; }
+  .flat { color: #8B8FA8; }
+
+  /* ── SIGNAL BADGES ───────────────────────────────────────── */
+  .sig-stable  { background: #E8F5E9; color: #2E7D32; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px; white-space: nowrap; }
+  .sig-watch   { background: #FFF3E0; color: #E65100; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px; white-space: nowrap; }
+  .sig-elevated{ background: #FDECEA; color: #A03730; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px; white-space: nowrap; }
+  .sig-easing  { background: #E3F2FD; color: #1565C0; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px; white-space: nowrap; }
+
+  /* ── CALLOUT ─────────────────────────────────────────────── */
+  .callout { background: #F7F7F7; border-left: 3px solid #1A1C28; padding: 13px 16px; margin: 14px 0; border-radius: 0 2px 2px 0; }
+  .callout p { margin: 0; font-size: 13.5px; }
+  .callout-warn { border-left-color: #A03730; background: #FFF8F8; }
+  .callout-pos  { border-left-color: #2E7D32; background: #F1F8F1; }
+
+  /* ── CSS BAR CHARTS ──────────────────────────────────────── */
+  .bar-chart { margin: 18px 0; }
+  .bar-chart-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #8B8FA8; margin-bottom: 10px; }
+  .bar-row { display: flex; align-items: center; margin-bottom: 7px; }
+  .bar-label { font-size: 12px; color: #2E3148; width: 96px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #F0F0F0; border-radius: 2px; height: 22px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #A03730; border-radius: 2px; display: flex; align-items: center; transition: width 0.3s; }
+  .bar-fill.alt { background: #1A1C28; }
+  .bar-fill.pos { background: #2E7D32; }
+  .bar-val { font-size: 11px; font-weight: 700; color: #fff; padding: 0 8px; white-space: nowrap; }
+
+  /* ── COMMODITY CARDS ─────────────────────────────────────── */
+  .comm-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .comm-card { border: 1px solid #EFEFEF; border-top: 3px solid #1A1C28; padding: 12px 13px; border-radius: 0 0 3px 3px; }
+  .comm-name { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #8B8FA8; margin-bottom: 4px; }
+  .comm-price { font-size: 17px; font-weight: 700; color: #1A1C28; }
+  .comm-change { font-size: 11.5px; font-weight: 600; margin-top: 3px; }
+  .comm-rel { font-size: 11px; color: #8B8FA8; margin-top: 4px; }
+
+  /* ── RISK GRID ───────────────────────────────────────────── */
+  .risk-grid { display: flex; flex-direction: column; gap: 0; }
+  .risk-row { padding: 13px 0; border-bottom: 1px solid #EFEFEF; }
+  .risk-row:last-child { border-bottom: none; }
+  .risk-badge { display: inline-block; padding: 3px 8px; border-radius: 2px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .risk-high { background: #A03730; color: #fff; }
+  .risk-med  { background: #E8A010; color: #fff; }
+  .risk-watch{ background: #1A1C28; color: #fff; }
+  .risk-cat  { font-size: 13px; font-weight: 700; color: #1A1C28; margin-top: 5px; }
+  .risk-text { font-size: 13px; color: #4A4E60; margin-top: 4px; line-height: 1.55; }
+
+  /* ── REGULATORY ITEMS ────────────────────────────────────── */
+  .reg-item { padding: 11px 0; border-bottom: 1px solid #F0F0F0; }
+  .reg-item:last-child { border-bottom: none; }
+  .reg-date { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #A03730; margin-bottom: 3px; }
+  .reg-text { font-size: 13.5px; color: #2E3148; line-height: 1.6; }
+
+  /* ── OPPORTUNITY ITEMS ───────────────────────────────────── */
+  .opp-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #EFEFEF; }
+  .opp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .opp-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #fff; background: #1A1C28; display: inline-block; padding: 3px 8px; border-radius: 2px; margin-bottom: 6px; }
+  .opp-headline { font-size: 14px; font-weight: 700; color: #1A1C28; margin-bottom: 6px; }
+  .opp-body { font-size: 13.5px; color: #2E3148; line-height: 1.6; }
+
+  /* ── INSIGHT SECTION (dark) ──────────────────────────────── */
+  .insight-section { background: #1A1C28; padding: 36px 44px; border-bottom: 1px solid #2E3148; }
+  .insight-section .section-label { color: #A03730; }
+  .insight-section .section-title { color: #fff; }
+  .insight-section .section-rule { background: #A03730; }
+  .insight-section p { color: #C8CCDB; }
+  .insight-section h3 { color: #fff; border-bottom: 1px solid #2E3148; padding-bottom: 5px; }
+  .insight-section strong { color: #fff; }
+
+  /* ── CASE STUDY ──────────────────────────────────────────── */
+  .case-section { background: #F7F7F7; padding: 36px 44px; border-bottom: 1px solid #E8E8E8; }
+  .case-section .section-rule { background: #5B7FA6; }
+  .case-section h3 { color: #1A1C28; }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  .footer { background: #1A1C28; padding: 28px 44px; }
+  .footer-logo { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .footer-logo span { color: #A03730; }
+  .footer-sub { font-size: 11.5px; color: #6B6F84; margin-bottom: 10px; }
+  .footer-contact { font-size: 12px; margin-bottom: 14px; }
+  .footer-disclaimer { font-size: 10.5px; color: #4A4E60; border-top: 1px solid #2E3148; padding-top: 12px; margin-top: 8px; line-height: 1.55; }
+
+  @media (max-width: 520px) {
+    .section, .section-alt, .header, .insight-section, .case-section, .footer { padding-left: 22px; padding-right: 22px; }
+    .snap-grid { grid-template-columns: 1fr 1fr; }
+    .comm-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-masthead">
+    <div>
+      <div class="header-title">The Trading <span>Post</span></div>
+      <div class="header-sub">MAY International Trade Services</div>
+    </div>
+    <div class="header-badge">Issue #4</div>
+  </div>
+  <div class="header-meta">
+    <div class="header-issue">Monthly Trade Review<br>April 2026</div>
+    <div class="header-date">Published 19 April 2026<br>mayintbd.com</div>
+  </div>
+</div>
+
+<!-- ── HERO BAND ─────────────────────────────────────────── -->
+<div class="hero-band">
+  THIS MONTH: Remittance record reverses reserve trajectory &nbsp;·&nbsp; RMG exports fall for 7th straight month &nbsp;·&nbsp; Hormuz volatility reshapes energy import calculus &nbsp;·&nbsp; World Bank calls for urgent reform
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     OPENING NOTE
+════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Opening Note</div>
+  <div class="section-title">From the Desk of MAY INT Intelligence</div>
+  <div class="section-rule"></div>
+
+  <p>April 2026 arrives with Bangladesh's economic picture defined by an unusually sharp contrast. On one side, a historic remittance record — $3.775 billion in a single month — has driven FX reserves decisively above $35 billion, erasing months of reserve attrition and providing Bangladesh Bank with meaningful breathing room. On the other, merchandise exports have declined for a seventh consecutive month, with RMG shipments down more than 13% year-on-year in February, a structural signal that demand headwinds from key markets are not yet dissipating.</p>
+
+  <p>The global backdrop compounds this mixed picture. The Strait of Hormuz's partial closure and subsequent reopening has produced extraordinary oil price volatility — Brent swinging between $90 and $97 per barrel within days — with direct implications for Bangladesh's energy import bill and power sector cost projections. The World Bank's April 8 Bangladesh Development Update adds an institutional weight to these concerns, projecting FY26 growth at 3.9% and calling for urgent structural reforms across fiscal management, the banking sector, and the business environment.</p>
+
+  <p>Bangladesh Bank's introduction of the BOFR reference rate on April 15 marks a meaningful modernisation of the domestic money market framework, bringing Bangladesh closer to global standards. It is the kind of structural signal the market has been waiting for — and the kind of reform the World Bank is asking to see more of. MAY INT's read for April: the remittance windfall provides a short-term buffer, but the export trajectory and reform execution pace will define the medium-term outlook.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MARKET SNAPSHOT
+════════════════════════════════════════════════════════ -->
+<div class="section-alt">
+  <div class="section-label">Market Snapshot</div>
+  <div class="section-title">Key Indicators at a Glance — April 2026</div>
+  <div class="section-rule"></div>
+
+  <div class="snap-grid">
+    <div class="snap-card">
+      <div class="snap-label">FX Reserves</div>
+      <div class="snap-value">$35.04B</div>
+      <div class="snap-change up">↑ +$920M MoM</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">BDT / USD</div>
+      <div class="snap-value">122.95</div>
+      <div class="snap-change flat">→ Stable</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">CPI Inflation</div>
+      <div class="snap-value">8.71%</div>
+      <div class="snap-change up">↓ Easing (Mar)</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">Brent Crude</div>
+      <div class="snap-value">~$93/bbl</div>
+      <div class="snap-change down">↕ High volatility</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">Remittance (Mar)</div>
+      <div class="snap-value">$3.78B</div>
+      <div class="snap-change up">↑ All-time record</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">WCI Freight</div>
+      <div class="snap-value">$2,246</div>
+      <div class="snap-change down">↓ -3% WoW</div>
+    </div>
+  </div>
+
+  <table class="data-table" style="margin-top:18px;">
+    <thead>
+      <tr><th>Indicator</th><th>Value</th><th>Change</th><th>Signal</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>FX Reserves (gross)</td><td><strong>$35.04B</strong></td><td class="up">↑ +$920M vs Mar</td><td><span class="sig-stable">Recovering</span></td></tr>
+      <tr><td>BDT/USD (BB official)</td><td><strong>122.95</strong></td><td class="flat">→ Stable</td><td><span class="sig-stable">Stable</span></td></tr>
+      <tr><td>CPI Inflation (Mar)</td><td><strong>8.71%</strong></td><td class="up">↓ from 9.13%</td><td><span class="sig-easing">Easing</span></td></tr>
+      <tr><td>Policy Rate (repo)</td><td><strong>10.00%</strong></td><td class="flat">→ Unchanged</td><td><span class="sig-watch">Hold</span></td></tr>
+      <tr><td>Brent Crude</td><td><strong>~$90–97/bbl</strong></td><td class="down">↕ Hormuz volatility</td><td><span class="sig-elevated">Elevated</span></td></tr>
+      <tr><td>Monthly Remittance</td><td><strong>$3.775B</strong></td><td class="up">↑ Record high</td><td><span class="sig-stable">Positive</span></td></tr>
+      <tr><td>WCI Container Freight</td><td><strong>$2,246/40ft</strong></td><td class="down">↓ -3% WoW</td><td><span class="sig-watch">Watch</span></td></tr>
+    </tbody>
+  </table>
+
+  <p>The collective signal this month is cautiously constructive on the external account — the remittance record is transformative for reserve dynamics — but structurally cautious on the real economy, where export momentum has stalled and reform execution remains the unresolved variable.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 1 — BANGLADESH OUTLOOK
+════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Section 1</div>
+  <div class="section-title">Bangladesh Trade &amp; Economic Outlook</div>
+  <div class="section-rule"></div>
+
+  <h3>Macroeconomic Overview</h3>
+  <p>The single most significant development of April 2026 is the crossing of the $35 billion FX reserve threshold — driven almost entirely by a historic remittance inflow of <strong>$3.775 billion in March</strong>, the highest single-month figure ever recorded in Bangladesh's history, representing a 14% year-on-year increase over the prior record of $3.29 billion set in March 2025. In the first 14 days of April, a further $1.607 billion arrived through formal channels, up 25.2% on the same period a year earlier. Bangladesh Bank has resumed dollar purchases in the open market, a significant policy signal that the reserve rebuilding phase is now active rather than passive.</p>
+
+  <p>Against this positive external account story, domestic growth dynamics remain subdued. The <strong>World Bank's Bangladesh Development Update</strong> (April 8) projects FY26 GDP growth at <strong>3.9%</strong> — below the IMF's 4.7% estimate — citing slowing growth, rising poverty for a third consecutive year, a stressed banking sector, weak revenue mobilisation, and subdued private investment. The report calls for urgent structural reforms across fiscal management, banking sector health, and business environment improvement. The IMF's April 2026 World Economic Outlook projects a broader 4.7% figure that may embed more optimistic assumptions on reform execution.</p>
+
+  <h3>Trade Flow Summary</h3>
+  <p>Bangladesh's merchandise exports fell for a <strong>seventh consecutive month</strong> in February — the latest month for which full data is available — declining 12.03% year-on-year to $3.49 billion. Readymade garments, which account for over 80% of national export earnings, declined 13.21% year-on-year to $2.81 billion. For the July–February period of FY2025-26, knitwear exports fell 4.56% to $13.68 billion and woven garments declined 2.79% to $12.10 billion. Industry sources attributed the prolonged decline to demand weakness from US and EU buyers compounded by the uncertainty surrounding tariff negotiations, shorter working months, and election-related disruptions earlier in the year.</p>
+
+  <p>The US–Bangladesh Reciprocal Trade Agreement (February 2026), which locked in a <strong>19% tariff rate</strong> on most Bangladeshi goods — an improvement from the 35% reciprocal tariff initially proposed — is beginning to stabilise buyer sentiment for new orders, though the compliance obligations around sanctions harmonisation are adding operational complexity for export-facing banks.</p>
+
+  <h3>Exchange Rate &amp; Reserves</h3>
+  <p>The BDT held firm at <strong>122.95–123.30</strong> BDT per USD through April, reflecting Bangladesh Bank's improved reserve position and its return to dollar-buying operations. The stability is also supported by the remittance inflow, which provides a structural USD supply floor. Bangladesh Bank introduced its <strong>Bangladesh Overnight Financing Rate (BOFR)</strong> at 10.42% and the Dhaka Overnight Money Market Rate (DOMMR) at 10.09% on April 15 — a landmark modernisation modelled on SOFR, bringing Bangladesh's money market reference framework in line with global standards.</p>
+
+  <!-- FX Reserves bar chart -->
+  <div class="bar-chart" style="margin-top:20px;">
+    <div class="bar-chart-title">FX Reserves — 6-Month Trend (USD Billion)</div>
+    <div class="bar-row">
+      <div class="bar-label">Nov 2025</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:75%"><span class="bar-val">$33.5B</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Dec 2025</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:78%"><span class="bar-val">$34.4B</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Jan 2026</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:80%"><span class="bar-val">$35.3B</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Feb 2026</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:79%"><span class="bar-val">$35.1B</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Mar 2026</div>
+      <div class="bar-track"><div class="bar-fill" style="width:77%"><span class="bar-val">$34.1B</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Apr 2026</div>
+      <div class="bar-track"><div class="bar-fill pos" style="width:79%"><span class="bar-val">$35.0B</span></div></div>
+    </div>
+  </div>
+
+  <h3>Sector Highlights</h3>
+  <p>The garment sector's export decline has broad credit implications — exporters operating on thinning order books face working capital pressure, particularly those with deferred payment LC settlements timed to the Feb–Mar shipment window. Bangladesh Bank's BOFR introduction, while structurally positive, also means floating-rate trade finance facilities will be repriced against a new benchmark; banks should assess client contracts referencing the old LIBOR-equivalent rates for necessary amendments. The ADB's April forecast of 4.0% growth for FY26 suggests meaningful investment and consumption activity continues despite macro headwinds.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 2 — TRADE FINANCE
+════════════════════════════════════════════════════════ -->
+<div class="section-alt">
+  <div class="section-label">Section 2</div>
+  <div class="section-title">Trade Finance Insights</div>
+  <div class="section-rule"></div>
+
+  <h3>LC Market Conditions</h3>
+  <p>Bangladesh Bank's LC monitoring regime — requiring reporting of all letters of credit above <strong>$3 million</strong> — remains the structural constraint on LC volumes, which have held at approximately $5.5 billion per month versus a pre-monitoring peak of $8.5 billion. The regime has successfully suppressed unnecessary imports and supported the reserve recovery, but it is also compressing genuine trade finance activity in capital goods and energy imports. With FX reserves now above $35 billion and the remittance inflow accelerating, market participants anticipate the central bank may gradually relax monitoring thresholds in H2 2026 — though no formal guidance has been issued.</p>
+
+  <p>The energy import LC segment is under particular stress. Oil price volatility driven by the Hormuz situation — Brent ranging $90–97/bbl in a single week — creates significant mark-to-market exposure on import LCs opened at different price points through April. Banks confirming LCs for petroleum product imports should stress-test the settlement exposure against the current range rather than relying on the price at issuance.</p>
+
+  <h3>Reference Rate Transition — BOFR</h3>
+  <p>The launch of <strong>BOFR (Bangladesh Overnight Financing Rate)</strong> at 10.42% and <strong>DOMMR</strong> at 10.09% on April 15 introduces a new reference rate framework for Bangladesh's money market. For trade finance, the practical implications are significant: floating-rate working capital facilities, revolving LC lines, and usance financing agreements that currently reference the older SDF or LIBOR-linked structures will need to be reviewed and potentially amended. Bangladesh Bank has committed to daily publication of both rates, with annual modernisation reviews. Banks should proactively audit client agreements for reference rate exposure and issue guidance to corporate clients before the June rate review.</p>
+
+  <h3>Compliance &amp; SWIFT Watch</h3>
+  <p>The US–Bangladesh Reciprocal Trade Agreement's sanctions harmonisation obligations continue to mature. The agreement — which requires Bangladesh to restrict transactions that would violate OFAC sanctions or US export controls — has elevated compliance expectations for correspondent banking relationships. OFAC's April 14 SDN update under EO 14059 added new designations; trade finance teams should ensure counterparty screening systems have been updated. The 19% tariff lock-in under the agreement is prompting US buyer order reinstatement in some RMG segments, which may support LC issuance volumes in Q2 2026.</p>
+
+  <div class="callout">
+    <p><strong>Practitioner Note:</strong> The BOFR transition creates an immediate review obligation. Identify all client facilities where pricing is referenced to legacy Bangladesh money market rates and prepare amendment documentation. The window before the June monetary policy review is narrow.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 3 — CREDIT RISK
+════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Section 3</div>
+  <div class="section-title">Credit &amp; Counterparty Risk Intelligence</div>
+  <div class="section-rule"></div>
+
+  <h3>Country Risk Context</h3>
+  <p>Bangladesh's sovereign risk profile has improved modestly on the external account dimension — the FX reserve crossing of $35 billion reduces the near-term vulnerability narrative and provides Bangladesh Bank with renewed policy options. However, the World Bank's April 8 Development Update crystallises the structural risk: <strong>slowing growth (3.9% FY26), a stressed banking sector, weak fiscal revenue, and subdued private investment</strong>. The report explicitly notes Bangladesh has "limited capacity to absorb a prolonged shock" given thin foreign exchange buffers, tight fiscal and monetary conditions, and a fragile banking sector. This assessment, from the institution with the deepest Bangladesh exposure, warrants attention in sovereign counterparty risk models.</p>
+
+  <h3>Sector Credit Conditions</h3>
+  <p>The RMG export decline is the primary sector-level credit concern. Seven consecutive months of export contraction means an increasing proportion of garment exporters are operating below projected revenue — with direct implications for working capital facility utilisation rates and debt service coverage ratios. Banks with concentrated RMG exposure should be tracking WC drawdown patterns closely; elevated drawdowns in the current quarter may signal liquidity deterioration rather than growth-linked demand.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Sector</th><th>Risk Level</th><th>Trend</th><th>Key Driver</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>RMG / Garment Exporters</td><td><span class="sig-elevated">Elevated</span></td><td class="down">↑ Worsening</td><td>7th consecutive export decline, order book pressure</td></tr>
+      <tr><td>Energy importers</td><td><span class="sig-elevated">Elevated</span></td><td class="down">↕ Volatile</td><td>Hormuz-driven price volatility, settlement risk</td></tr>
+      <tr><td>Fertilizer importers</td><td><span class="sig-watch">Medium</span></td><td class="flat">→ Stable</td><td>Prices elevated but MoM less acute than March</td></tr>
+      <tr><td>Food commodity importers</td><td><span class="sig-watch">Watch</span></td><td class="up">↓ Improving</td><td>Wheat relatively stable, palm oil moderating</td></tr>
+      <tr><td>Remittance-linked sectors</td><td><span class="sig-stable">Low</span></td><td class="up">↑ Improving</td><td>Record inflows supporting consumer demand</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Sanctions &amp; Watchlist</h3>
+  <p>OFAC's April 14 designations under <strong>Executive Order 14059</strong> (Global Illicit Drug Trade programme) added new persons to the SDN list. Bangladesh trade finance teams handling LCs for chemical precursors, pharmaceutical raw materials, and related HS categories should re-screen counterparties. Additionally, the US–Bangladesh Trade Agreement's entity list provisions (February 2026) have expanded the effective scope of Bangladesh banks' screening obligations — legal teams should confirm that compliance frameworks address both the OFAC SDN list and the US Commerce Department Entity List as required under the bilateral agreement's text.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 4 — MARITIME
+════════════════════════════════════════════════════════ -->
+<div class="section-alt">
+  <div class="section-label">Section 4</div>
+  <div class="section-title">Maritime &amp; Supply Chain Intelligence</div>
+  <div class="section-rule"></div>
+
+  <h3>Global Freight Rates</h3>
+  <p>The <strong>Drewry World Container Index</strong> fell 3% to <strong>$2,246 per 40-foot container</strong> in the week of April 16, ending a six-week upward rally. The correction came after an extended run that had been sustained by higher bunker fuel costs and the residual Middle East risk premium. Key routes relevant to Bangladesh trade: Shanghai–Rotterdam at $2,229/40ft (-3% WoW), Shanghai–New York at $3,552/40ft (-3% WoW). Intra-Asia rates, which are more directly relevant to Bangladesh's China-origin import lane, fell to $839/40ft (-3% WoW). Drewry's assessment is that rates will remain less volatile in the near term before peak season surcharge announcements drive the next leg.</p>
+
+  <h3>Red Sea — April 2026 Assessment</h3>
+  <p>The Red Sea corridor remains closed to most commercial traffic. US military operations under <strong>Operation Rough Rider</strong> — launched March 15, targeting Houthi infrastructure across seven Yemeni provinces — have degraded Houthi operational capability but have not resolved the underlying threat. The UKMTO Advisory 031 (12 April) maintains a moderate threat rating for the Bab el-Mandeb and Gulf of Aden with no confirmed incidents in the immediate period, but notes that Houthi rhetoric and capabilities remain active. Industry consensus, reflected in Drewry's outlook, is that Cape of Good Hope routing will continue as carrier default through at least 2027. The 10–14 day diversion premium remains embedded in Bangladesh's Europe-bound transit times and is now a structural cost input rather than a temporary surcharge.</p>
+
+  <h3>Strait of Hormuz — New Variable</h3>
+  <p>The emergence of the Strait of Hormuz as an active risk factor in April is a material new development for Bangladesh's trade finance environment. Iran's temporary closure of the strait — subsequently reversed during a ceasefire period — disrupted LNG flows from the Gulf and produced the extreme Brent crude volatility ($90–97/bbl range within days) observed in mid-April. For Bangladesh, which sources a significant portion of its LNG from Gulf suppliers, any sustained Hormuz disruption would be more consequential than the Red Sea situation: LNG for power generation has fewer alternative routing options than container cargo. War risk insurance premiums for Gulf-origin energy cargoes have increased sharply.</p>
+
+  <!-- Freight trend bar chart -->
+  <div class="bar-chart" style="margin-top:20px;">
+    <div class="bar-chart-title">WCI Container Freight — 6-Month Trend (USD per 40ft)</div>
+    <div class="bar-row">
+      <div class="bar-label">Nov 2025</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:70%"><span class="bar-val">$2,510</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Dec 2025</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:67%"><span class="bar-val">$2,380</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Jan 2026</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:65%"><span class="bar-val">$2,320</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Feb 2026</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:64%"><span class="bar-val">$2,263</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Mar 2026</div>
+      <div class="bar-track"><div class="bar-fill" style="width:61%"><span class="bar-val">$2,172</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Apr 2026</div>
+      <div class="bar-track"><div class="bar-fill" style="width:63%"><span class="bar-val">$2,246</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 5 — COMMODITY BENCHMARKING
+════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Section 5</div>
+  <div class="section-title">Commodity &amp; Price Benchmarking</div>
+  <div class="section-rule"></div>
+
+  <h3>Energy &amp; Fuel</h3>
+  <p>Brent crude produced the most volatile month in recent memory, ranging from below <strong>$90/bbl to above $97/bbl</strong> within a single week in mid-April — driven by rapid oscillations in the Strait of Hormuz open/close status as Iran and the US navigated ceasefire terms. As of April 18, Brent has stabilised around <strong>$93–95/bbl</strong> as the Hormuz reopening was confirmed, but the direction remains highly sensitive to geopolitical developments. This price level remains approximately 36% above the year-ago comparable, maintaining pressure on Bangladesh's petroleum import bill. US Henry Hub natural gas continued its domestic softening to below <strong>$2.65/MMBtu</strong>, but Middle East-origin LNG premiums spiked sharply on Hormuz closure news, directly affecting Bangladesh's LNG import settlement costs on spot cargoes.</p>
+
+  <h3>RMG Input Prices</h3>
+  <p>Cotton prices consolidated in April after March's modest uptick, trading around <strong>$1.65–1.70/kg</strong> on a metric basis — broadly neutral for Bangladesh's RMG input cost picture. The more pressing concern for the sector is polyester fibre, which tracks oil prices with a 4–6 week lag; at current Brent levels, polyester costs are expected to rise 4–7% in Q2 2026 import shipments. Bangladesh's knitwear manufacturers — the dominant export segment — face a cost squeeze entering the peak production season for H2 2026 order delivery.</p>
+
+  <h3>Food &amp; Agricultural Commodities</h3>
+  <p>Palm oil firmed to approximately <strong>$1,170–1,175/MT</strong> in April, a slight moderation from March's $1,121/MT following some Indonesian export availability improvement. Wheat held relatively stable with Hard Red Winter at <strong>$273/MT</strong> and Soft Red Winter at $255/MT, providing continued relief on the food import inflation front. The more critical agricultural story is fertilizer: the World Bank's April commodity report confirmed a <strong>~60% surge in European natural gas prices in March</strong>, with direct pass-through to urea production costs. Yara International implemented 25% European production curtailments. Bangladesh's Kharif season fertilizer purchases are exposed to this cost structure, with implications for agricultural input subsidies and food production cost projections for Q3 2026.</p>
+
+  <!-- Commodity cards -->
+  <div class="comm-grid">
+    <div class="comm-card">
+      <div class="comm-name">Brent Crude</div>
+      <div class="comm-price">~$93/bbl</div>
+      <div class="comm-change down">↕ $90–97 range</div>
+      <div class="comm-rel">Hormuz-driven volatility</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-name">Nat. Gas (HH)</div>
+      <div class="comm-price">$2.65/mmbtu</div>
+      <div class="comm-change up">↓ Easing (US)</div>
+      <div class="comm-rel">Middle East LNG premium ↑</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-name">Cotton (ICE)</div>
+      <div class="comm-price">~$1.67/kg</div>
+      <div class="comm-change flat">→ Stable</div>
+      <div class="comm-rel">RMG input — neutral</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-name">Palm Oil</div>
+      <div class="comm-price">$1,173/MT</div>
+      <div class="comm-change up">↑ +4.6% vs Mar</div>
+      <div class="comm-rel">Edible oil imports</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-name">Wheat (HRW)</div>
+      <div class="comm-price">$273/MT</div>
+      <div class="comm-change flat">→ Stable</div>
+      <div class="comm-rel">Food security — relief</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-name">Fertilizer (Urea)</div>
+      <div class="comm-price">↑ Elevated</div>
+      <div class="comm-change down">Gas-linked surge</div>
+      <div class="comm-rel">Kharif season risk</div>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <p><strong>Misinvoicing Watch:</strong> The extreme intra-month Brent crude volatility (+$7/bbl swing in days) creates heightened misinvoicing risk on petroleum import LCs. Any LC opened before the Hormuz closure at pre-spike levels should have its invoice unit price validated against settlement-week spot before payment is authorised.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     RISK RADAR
+════════════════════════════════════════════════════════ -->
+<div class="section-alt" style="border-left: 4px solid #A03730;">
+  <div class="section-label">Risk Intelligence</div>
+  <div class="section-title">Risk Radar — April 2026</div>
+  <div class="section-rule"></div>
+
+  <div class="risk-grid">
+    <div class="risk-row">
+      <span class="risk-badge risk-high">High</span>
+      <div class="risk-cat">Strait of Hormuz — LNG Supply Risk</div>
+      <div class="risk-text">The Hormuz closure/reopening cycle introduces a structurally new risk for Bangladesh's LNG-dependent power sector. Unlike container cargo (which can reroute via Cape), LNG supply chains have fewer alternatives. Any sustained closure would directly affect Bangladesh's electricity generation capacity within 4–6 weeks and materially worsen the current account.</div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-badge risk-high">High</span>
+      <div class="risk-cat">RMG Export Contraction — Credit Cycle Risk</div>
+      <div class="risk-text">Seven consecutive months of export decline creates a credit cycle inflection point: exporters drawing down working capital facilities to bridge revenue gaps, with debt service coverage ratios deteriorating across the sector. Banks with concentrated RMG exposure should be reviewing facility headroom and covenant compliance.</div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-badge risk-med">Medium</span>
+      <div class="risk-cat">World Bank Reform Urgency — Policy Execution Risk</div>
+      <div class="risk-text">The April 8 World Bank Development Update's "urgent reform" framing sets a market expectation benchmark. If the government's reform execution pace falls short of that expectation — particularly on banking sector recapitalisation and fiscal revenue — the sovereign risk narrative will deteriorate ahead of a potential IMF Article IV review in Q2–Q3 2026.</div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-badge risk-med">Medium</span>
+      <div class="risk-cat">Energy Import Bill — Reserve Erosion Risk</div>
+      <div class="risk-text">The remittance-driven reserve recovery to $35B provides a buffer, but at $93–97/bbl Brent sustained through Q2, the incremental energy import cost materially offsets the remittance windfall. The net reserve position is more balanced than headline figures suggest.</div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-badge risk-watch">Watch</span>
+      <div class="risk-cat">BOFR Transition — Reference Rate Risk</div>
+      <div class="risk-text">The introduction of BOFR/DOMMR creates a transition risk for floating-rate facilities referencing legacy benchmarks. The volume of affected contracts is unknown; banks that have not begun the audit process face potential legal exposure if amendment timelines are missed.</div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-badge risk-watch">Watch</span>
+      <div class="risk-cat">Vietnam Competition — Structural Export Risk</div>
+      <div class="risk-text">Bangladesh's garment export decline is partly cyclical (demand, tariff uncertainty) but the structural erosion is real — Vietnam and Cambodia continue to capture higher-value product categories. The 7-month decline needs to be monitored for signs of structural order reallocation versus cyclical pause.</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:16px;">
+    <p><strong>Overall Risk Tone — April 2026:</strong> Mixed but improving on external account metrics; elevated on structural and geopolitical dimensions. The remittance windfall has provided Bangladesh Bank with meaningful policy room, but the export contraction, Hormuz risk, and reform execution pressure mean the Q2 2026 environment requires active risk management rather than passive monitoring.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 6 — REGULATORY & COMPLIANCE
+════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Section 6</div>
+  <div class="section-title">Regulatory &amp; Compliance Watch</div>
+  <div class="section-rule"></div>
+
+  <h3>Bangladesh Bank Updates</h3>
+  <div class="reg-item">
+    <div class="reg-date">15 April 2026</div>
+    <div class="reg-text"><strong>BOFR &amp; DOMMR Reference Rate Launch:</strong> Bangladesh Bank published its first-ever transaction-based reference rates — the <strong>Bangladesh Overnight Financing Rate (BOFR)</strong> at 10.42% and the <strong>Dhaka Overnight Money Market Rate (DOMMR)</strong> at 10.09%. The system is modelled on SOFR (Secured Overnight Financing Rate) and will be published daily. This is the most significant money market structural reform in Bangladesh's financial history, with direct implications for all floating-rate trade finance and working capital products. Banks have a narrow window to audit existing client agreements and initiate reference rate transitions before the June monetary policy review.</div>
+  </div>
+  <div class="reg-item">
+    <div class="reg-date">Jan–Jun 2026</div>
+    <div class="reg-text"><strong>Monetary Policy — Rate Hold:</strong> Bangladesh Bank maintained the policy rate (repo) at <strong>10.00%</strong> for H1 FY2026. No change is anticipated before the June review, though the inflation easing trajectory (8.71% in March) and reserve recovery could create the conditions for a modest SDF rate adjustment in H2 2026. LC monitoring thresholds remain in force; no relaxation has been announced.</div>
+  </div>
+
+  <h3>International Sanctions</h3>
+  <div class="reg-item">
+    <div class="reg-date">14 April 2026</div>
+    <div class="reg-text"><strong>OFAC SDN Update — EO 14059:</strong> OFAC designated additional persons under Executive Order 14059 (Global Illicit Drug Trade) on April 14. Bangladesh trade finance teams processing LCs for chemical precursors, pharmaceutical active ingredients, and related dual-use categories should perform a full counterparty re-screen against the updated SDN list. The US–Bangladesh Trade Agreement's sanctions harmonisation clause creates an explicit bilateral obligation to restrict SDN-adjacent transactions — not merely a best-practice recommendation.</div>
+  </div>
+  <div class="reg-item">
+    <div class="reg-date">Feb–Apr 2026 (ongoing)</div>
+    <div class="reg-text"><strong>US–Bangladesh Reciprocal Trade Agreement — Compliance Maturation:</strong> The February 2026 agreement's operational provisions are now 60 days into effect. The 19% tariff rate applies broadly, with zero-tariff provisions for textiles manufactured with US-origin inputs. Banks advising LCs for US-bound garment exports should ensure the certificate of origin and input sourcing documentation satisfies both the agreement's preference rules and the US CBP verification standards, as increased scrutiny on origin claims is expected as the agreement matures.</div>
+  </div>
+
+  <h3>Global Compliance Developments</h3>
+  <div class="reg-item">
+    <div class="reg-date">2026 Trend</div>
+    <div class="reg-text"><strong>War Risk Insurance — Gulf Routing:</strong> The Hormuz closure episode has triggered a sharp repricing of war risk insurance for Gulf-origin energy cargoes. Bangladesh's petroleum and LNG importers transacting on CIF terms should verify that their supplier-provided insurance coverage includes the current Gulf of Oman / Strait of Hormuz war risk zone. Undisclosed coverage gaps on high-value energy LCs represent a significant exposure for confirming banks.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     OPPORTUNITY CORNER
+════════════════════════════════════════════════════════ -->
+<div class="section-alt">
+  <div class="section-label">Intelligence</div>
+  <div class="section-title">Opportunity Corner</div>
+  <div class="section-rule"></div>
+
+  <div class="opp-item">
+    <div class="opp-tag">Remittance Finance</div>
+    <div class="opp-headline">Record Inflows Create Diaspora Product Opportunity</div>
+    <div class="opp-body">Bangladesh's $3.775 billion March remittance record — and the 25.2% April acceleration — signals a sustained structural inflow, not a one-month anomaly. Banks with NRB (non-resident Bangladeshi) client segments have a well-timed window to introduce remittance-linked deposit products, mortgage pre-approval for diaspora home purchases, and trade finance facilities for diaspora-owned businesses. The formalisation incentive (2.5% cash bonus on banking channel remittances) is clearly working — the customer relationship should be deepened while the inflow momentum is active.</div>
+  </div>
+
+  <div class="opp-item">
+    <div class="opp-tag">Trade Finance</div>
+    <div class="opp-headline">BOFR Reference Rate — First-Mover Advisory Opportunity</div>
+    <div class="opp-body">The April 15 BOFR launch creates a time-bounded advisory opportunity for banks with floating-rate trade finance portfolios. Corporate clients holding revolving LC lines, supply chain finance facilities, or working capital facilities with legacy benchmark pricing need guidance on transition timelines, amendment documentation, and the practical difference between BOFR and DOMMR for their specific instruments. Banks that proactively lead this conversation — rather than waiting for client queries — will build advisory credibility and deepen relationships ahead of the June rate review.</div>
+  </div>
+
+  <div class="opp-item">
+    <div class="opp-tag">Commodity Import</div>
+    <div class="opp-headline">Wheat Forward Contracts — Stability Window Before Fertilizer Blowback</div>
+    <div class="opp-body">Wheat's relative price stability (Hard Red Winter at $273/MT) is a sharp contrast to the broader commodity spike environment. Bangladesh food importers with H2 2026 requirements have a narrow window to open forward LCs or pre-purchase contracts at current benchmark levels before any second-order fertilizer cost pass-through affects domestic wheat milling economics. The fertilizer price surge (Yara's 25% production curtailment) will feed into global wheat production cost estimates for the 2026 harvest — potentially tightening the Q3–Q4 supply picture. Acting in Q2 is rational risk management.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 7 — DATA-DRIVEN INTELLIGENCE
+════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Section 7</div>
+  <div class="section-title">Data-Driven Market Intelligence</div>
+  <div class="section-rule"></div>
+
+  <h3>Trade Flow Highlights</h3>
+  <p>Bangladesh's export concentration risk is sharply illustrated by the current moment: over 80% of export earnings from a single sector (RMG), with the US and EU representing approximately two-thirds of that sector's destination markets. The US–Bangladesh Trade Agreement stabilises the US portion at 19% tariff — meaningful protection — but the EU market, which absorbs roughly $19.4 billion in Bangladesh garments annually and accounts for more than 50% of total export earnings, remains on WTO MFN terms for now. Any deterioration in EU market access or GSP+ renewal (Bangladesh's LDC status is being graduated) would be the single largest structural trade risk in the system.</p>
+
+  <!-- Import origins bar chart -->
+  <div class="bar-chart">
+    <div class="bar-chart-title">Bangladesh Top Import Origins (Approximate Share, 2025 Baseline)</div>
+    <div class="bar-row">
+      <div class="bar-label">China</div>
+      <div class="bar-track"><div class="bar-fill" style="width:88%"><span class="bar-val">~36%</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">India</div>
+      <div class="bar-track"><div class="bar-fill" style="width:55%"><span class="bar-val">~15%</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Singapore</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:28%"><span class="bar-val">~7%</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Indonesia</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:22%"><span class="bar-val">~5%</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Malaysia</div>
+      <div class="bar-track"><div class="bar-fill alt" style="width:18%"><span class="bar-val">~4%</span></div></div>
+    </div>
+  </div>
+
+  <h3>Remittance Channel Analysis</h3>
+  <p>The $3.775 billion March remittance figure warrants disaggregation. Bangladesh Bank's 2.5% cash incentive on formal channel transfers has demonstrably shifted volume away from hundi networks — cumulative FY2025-26 remittances through March reached $26.07 billion, up 19.8% on the prior year's comparable period. The Gulf Cooperation Council remains the primary source corridor, but rising inflows from Europe and the US suggest Bangladesh's diaspora in higher-income markets is increasing its formal transfer behaviour. This has direct implications for BDT/USD supply and the effectiveness of Bangladesh Bank's reserve management operations.</p>
+
+  <h3>Pricing Anomaly Watch</h3>
+  <p>The Brent crude intra-month volatility ($90–97/bbl swing) is the most acute pricing anomaly for LC settlement purposes. Any petroleum import LC opened before April 14 (pre-Hormuz closure) may carry an invoice unit price 5–8% below the mid-April spike settlement week. Trade finance teams should implement a manual review trigger for petroleum LCs settling in the April 14–21 window. <span style="display:inline-block;background:#FDECEA;color:#A03730;font-size:10px;font-weight:700;padding:2px 6px;border-radius:2px;">RISK FLAG</span> LNG import LCs with Gulf-origin supply documentation should verify war risk insurance coverage before settlement authorisation.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     INSIGHT OF THE MONTH
+════════════════════════════════════════════════════════ -->
+<div class="insight-section">
+  <div class="section-label">Deep Dive</div>
+  <div class="section-title">Insight of the Month</div>
+  <div class="section-rule"></div>
+
+  <h3>The Remittance Paradox: Record Inflows and the Reform Imperative</h3>
+
+  <p>Bangladesh crossed the $35 billion FX reserve threshold in April on the back of a $3.775 billion March remittance record — an extraordinary achievement that deserves proper framing. It is not an economic policy success in the traditional sense. Remittances are transfers by Bangladeshi workers abroad — they reflect the labour of millions of people working outside their country rather than the productivity of the domestic economy. When a single month's remittance inflow exceeds the country's entire monthly merchandise export earnings, the structural imbalance that statement implies deserves examination.</p>
+
+  <h3>The Reserve Buffer — Real but Conditional</h3>
+  <p>The reserve recovery from $34.12B (March) to $35.04B (April 17) is genuine and provides Bangladesh Bank with approximately <strong>four additional months of operational flexibility</strong> before reserve cover approaches the IMF's minimum adequate threshold. Bangladesh Bank's return to dollar-buying operations signals confidence in the near-term trajectory. However, the buffer's durability depends on two variables that are not within Bangladesh's control: the continued willingness of Bangladeshi workers in the Gulf and elsewhere to remit through formal channels, and the absence of a sustained Middle East disruption that would both reduce Gulf remittance earnings and increase Bangladesh's energy import costs simultaneously. Those two risks are positively correlated — the same Middle East crisis that threatens shipping also threatens Gulf labour markets where Bangladesh's diaspora is concentrated.</p>
+
+  <h3>What the World Bank Is Actually Saying</h3>
+  <p>The April 8 Development Update's "urgent reforms" framing is not bureaucratic language — it is a signal that the World Bank's internal risk assessment of Bangladesh has moved. The specific concerns — stressed banking sector, weak revenue mobilisation, subdued private investment — are not new, but the urgency framing in the context of a Middle East conflict shock and a 3.9% growth projection suggests the institution's tolerance for slow-walk reform execution is narrowing. For trade finance practitioners, the practical implication is that the <strong>sovereign risk premium on Bangladesh may widen before it narrows</strong>, as markets price in reform execution risk. This is the time to assess counterparty credit quality at the sovereign and SOE level, not to assume the remittance windfall resolves the structural picture.</p>
+
+  <h3>The BOFR Signal — What It Means for Trade Finance</h3>
+  <p>Bangladesh Bank's April 15 BOFR launch is the most concrete structural reform signal of the month. By introducing a daily transaction-based overnight rate modelled on SOFR, Bangladesh is doing two things simultaneously: modernising its money market infrastructure and sending a credibility signal to international counterparties that the central bank is capable of implementing technically complex financial market reforms. For the trade finance market, the transition period creates a genuine operational challenge — floating-rate facilities referencing legacy benchmarks need amendment, and the legal documentation implications are material for portfolios with significant floating-rate exposure. But the direction is right: a credible, transparent overnight rate is foundational to a well-functioning trade finance market. The World Bank should note it. The IMF will.</p>
+
+  <p><strong>MAY INT's assessment:</strong> April 2026 is a month where the good news (record remittances, reserve recovery, BOFR launch) must be held alongside the structural concerns (export contraction, World Bank reform urgency, Hormuz risk). Bangladesh's policy space has expanded modestly — the question is whether that space will be used for reform execution or absorbed by energy subsidy management and exchange rate defence. The answer to that question, likely visible in the June monetary policy review and the next IMF consultation, will define the medium-term credit story more than any single month's remittance figure.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CASE STUDY
+════════════════════════════════════════════════════════ -->
+<div class="case-section">
+  <div class="section-label">Case Study</div>
+  <div class="section-title">Intelligence in Practice</div>
+  <div class="section-rule" style="background:#5B7FA6"></div>
+
+  <h3>Challenge</h3>
+  <p>A leading private commercial bank in Dhaka was processing a deferred payment LC for an energy importer — a 90-day usance structure for a petroleum product shipment from a Gulf-origin supplier, LC face value $6.8 million, opened on April 11. The trade finance operations team flagged a potential exposure: the LC had been opened at an invoice unit price reflecting Brent crude at $91/bbl. Between April 11 and April 15, the Hormuz closure news drove Brent to $96.83/bbl — a 6.4% movement. The importer's cost position had shifted materially relative to the LC's documented unit price, and the bank's credit team was queried on whether the usance structure created settlement risk if the oil market corrected sharply before the 90-day maturity.</p>
+
+  <h3>Approach</h3>
+  <p>The bank's trade intelligence desk ran a dual analysis. First, the invoice unit price was benchmarked against the Brent spot range observable at the LC issuance date versus the settlement week range — confirming that the LC price was within the pre-Hormuz closure trading band and did not represent a misinvoicing risk signal. Second, the team reviewed the war risk insurance coverage on the cargo: the supplier's CIF terms referenced a policy that pre-dated the Hormuz closure and did not explicitly cover the Strait of Hormuz war risk zone under the revised rating. The bank required the importer to obtain an endorsement confirming Hormuz war risk coverage before proceeding to the usance financing structure.</p>
+
+  <h3>Outcome</h3>
+  <p>The insurance endorsement confirmed full coverage. The LC proceeded. When oil prices corrected to $90.38/bbl on April 17 following the ceasefire announcement, the bank's credit team was already comfortable with the settlement range — having modelled the scenario against the full $90–97/bbl observed range rather than the point-in-time opening price. The importer avoided a potentially significant under-insurance exposure on a high-value cargo transiting a conflict zone. The bank's trade finance team updated their LC checklist to include a mandatory war risk coverage review for all Gulf-origin energy cargoes above $2 million, effective immediately.</p>
+
+  <h3>Key Learning</h3>
+  <p>The Hormuz episode introduces a new standard of care for Gulf-origin energy LC processing. Commodity price benchmarking must now account for geopolitical event risk — the $91 vs $97 Brent scenario is not a pricing anomaly; it is a risk event that changed within a single trading week. The insurance gap — a CIF policy not updated for the Hormuz war risk zone — was the real exposure, not the commodity price movement. Integrated trade intelligence: price benchmarking, geopolitical awareness, and insurance coverage review operating simultaneously, is the minimum standard for responsible energy LC processing in the current environment.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 8 — THOUGHT LEADERSHIP
+════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Section 8</div>
+  <div class="section-title">Client Education &amp; Thought Leadership</div>
+  <div class="section-rule"></div>
+
+  <h3>Overnight Reference Rates and the Future of Trade Finance Pricing</h3>
+  <p>Bangladesh Bank's BOFR launch places Bangladesh on the same reform trajectory that transformed global trade finance pricing after the 2021 LIBOR transition. The shift from administered reference rates to transaction-based overnight financing rates is not merely a technical change — it is a fundamental restructuring of how credit risk is priced in floating-rate instruments, with implications that will be felt across every product from revolving LC lines to supply chain finance facilities.</p>
+
+  <p>The LIBOR transition experience globally offers instructive lessons for Bangladesh. The period between a new rate's introduction and its full adoption across legacy contracts is where operational risk concentrates — legal ambiguity over fallback provisions, systems that cannot automatically calculate the new rate, and client relationships where the transition conversation has not happened. The ICC's Digital Standards Initiative (DSI) and BAFT's ongoing work on trade finance contract standardisation both emphasise that reference rate transitions require active documentation management, not passive amendment. Bangladesh's banks have a narrower window than their global peers did in 2021 — the BOFR is live now, the June review is eight weeks away, and the volume of affected contracts is still unknown at most institutions.</p>
+
+  <p>The forward opportunity is real. A credible, transparent overnight rate is the foundation for structuring more sophisticated trade finance products — variable-tenor supply chain finance, commodity price-linked structured LCs, and eventually, digital trade instruments that embed real-time rate indexation. Bangladesh's banks that invest in BOFR-compliant infrastructure now will be better positioned to offer these products as the market develops. The World Bank's reform agenda and the IMF's watchful eye both make the argument for getting this right the first time.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<div class="footer">
+  <div class="footer-logo"><span>The Trading Post</span> &mdash; MAY International Trade Services Limited</div>
+  <div class="footer-sub">Monthly Trade Intelligence &middot; Dhaka, Bangladesh &middot; Issue #4, April 2026</div>
+  <div class="footer-contact">
+    <a href="https://mayintbd.com" style="color:#A03730;text-decoration:none;font-weight:600;">mayintbd.com</a>
+    &nbsp;&middot;&nbsp;
+    <a href="mailto:info@mayinternational.com.bd" style="color:#8B8FA8;text-decoration:none;">info@mayinternational.com.bd</a>
+  </div>
+  <div class="footer-disclaimer">
+    This newsletter is produced for informational purposes only. The data, analysis, and commentary contained herein are sourced from publicly available information and MAY International's proprietary intelligence platform. Nothing in this publication constitutes financial, legal, compliance, or investment advice. All commodity prices, FX rates, and economic indicators are based on data available at time of publication and may not reflect the most current market conditions. Recipients should conduct independent due diligence before acting on any information herein. Data sourced from: Bangladesh Bank (bb.org.bd), Trading Economics, World Bank, Asian Development Bank, IMF, Drewry Maritime, UKMTO Advisory, OFAC, BSS News, The Daily Star, The Business Standard (Bangladesh).
+    <br><br>
+    &copy; 2026 MAY International Trade Services Limited. All rights reserved. To update preferences, contact <a href="mailto:info@mayinternational.com.bd" style="color:#4A4E60;">info@mayinternational.com.bd</a>
+  </div>
+</div>
+
+</div><!-- /container -->
+</div><!-- /wrapper -->
+</body>
+</html>
